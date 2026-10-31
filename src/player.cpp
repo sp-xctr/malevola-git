@@ -55,13 +55,13 @@ void Player::Input(float dt) {
         }
     }
 
-    if (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {
-        float time = GetFrameTime();
+    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+        std::cout << world->GetTileAtMousePos().textureKey << std::endl;
+        elapsed += GetFrameTime();
 
-        elapsed += 2 * dt;
-
-        if (elapsed > 100) {
-            Mine(); // also handling if the block is solid logic
+        if (elapsed >= 5) {
+            Mine();
+            elapsed = 0;
         }
     }
 }
@@ -134,19 +134,17 @@ bool Player::Collision(std::string_view type) {
 }
 
 void Player::Mine() {
+    TileDef tile = world->GetTileAtMousePos();
+
     Vector2 mouse_pos = GetMousePosition();
     Vector2 world_pos = GetScreenToWorld2D(mouse_pos, *cam);
 
     float dist = Vector2Distance(pos, world_pos);
-    if (dist / tile_size > mine_range) { return; }
+    if (dist / tile_size > mine_range) { return; };
 
-    int tile_x = (int) (world_pos.x / tile_size);
-    int tile_y = (int) (world_pos.y / tile_size);
-
-    if (tile_reg->Get((world->GetTile(tile_x, tile_y))).isSolid) {
+    if (tile.isSolid) {
         world->SetTile(tile_x, tile_y, T_AIR);
     };
-
 }
 
 int Player::GetClickedSlot() {

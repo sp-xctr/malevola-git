@@ -33,7 +33,6 @@ public:
 	// minor
 	float mine_range = 7.0f;
 	float duration = 2000.0f;
-	float elapsed = 0.0f;
 
 	int left_tile;
 	int right_tile;
@@ -47,6 +46,9 @@ public:
 	Camera2D *cam = nullptr;
 
 	float tile_size = 16.0f;
+
+	// timer
+	float elapsed = 0.0f;
 
 	Sprite sprite;
 

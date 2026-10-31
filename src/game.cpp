@@ -34,6 +34,7 @@ void Game::Init() {
     player.tman = &tm;
     player.cam = &camera;
     world.tile_reg = &tile_reg;
+    world.cam = &camera;
 }
 
 void Game::GeneralUpdate() {

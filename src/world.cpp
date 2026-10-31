@@ -24,7 +24,34 @@ void World::GenerateWorld() {
     }
 }
 
+TileDef World::GetTileAtMousePos() {
+    Vector2 mouse_pos = GetMousePosition();
+    Vector2 world_pos = GetScreenToWorld2D(mouse_pos, *cam);
+
+    int tile_x = (int) (world_pos.x / tile_size);
+    int tile_y = (int) (world_pos.y / tile_size);
+
+    return tile_reg->Get(GetTile(tile_x, tile_y));
+}
+
 /*
+
+void Player::Mine() {
+    Vector2 mouse_pos = GetMousePosition();
+    Vector2 world_pos = GetScreenToWorld2D(mouse_pos, *cam);
+
+    float dist = Vector2Distance(pos, world_pos);
+    if (dist / tile_size > mine_range) { return; }
+
+    int tile_x = (int) (world_pos.x / tile_size);
+    int tile_y = (int) (world_pos.y / tile_size);
+
+    if (tile_reg->Get((world->GetTile(tile_x, tile_y))).isSolid) {
+        world->SetTile(tile_x, tile_y, T_AIR);
+    };
+}
+
+
 1. Tile & world foundation
 
 Tile grid data structure, tile IDs, tile size
