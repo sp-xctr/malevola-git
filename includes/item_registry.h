@@ -2,6 +2,12 @@
 #include <vector>
 #include <string>
 
+enum ITEM {
+    I_NONE,
+    I_DIRT,
+    I_STONE
+};
+
 enum class Category {
     WEAPON,
     CONSUMABLE,

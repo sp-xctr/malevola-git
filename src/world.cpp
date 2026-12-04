@@ -13,15 +13,17 @@ void World::SetTile(int x, int y, int tile) {
 }
 
 void World::GenerateWorld() {
-    for (int x{}; x < width; x++) {
-        for (int y{}; y < height; y++) {
-            if (y > 360) {
-                World::SetTile(x, y, T_DIRT);
-            } else {
-                World::SetTile(x, y, T_AIR);
-            } // work on world gen and add blocks + items
-        }
+  for (int x{}; x < width; x++) {
+    for (int y{}; y < height; y++) {
+      if (y >= 360) {
+          World::SetTile(x, y, T_DIRT);
+      } else if (y < 360) {
+          World::SetTile(x, y, T_AIR);
+      } else {
+        World::SetTile(x, y, T_STONE);
+      } // work on world gen and add blocks + items
     }
+  }
 }
 
 TileDef World::GetTileAtMousePos() {

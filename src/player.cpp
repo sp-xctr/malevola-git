@@ -10,7 +10,7 @@
 
 Player::Player() {
     pos.x = 100 * tile_size;
-    pos.y = 350 * tile_size;
+    pos.y = 360 * tile_size;
 }
 
 Player::~Player() = default;
@@ -56,7 +56,6 @@ void Player::Input(float dt) {
     }
 
     if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-        std::cout << world->GetTileAtMousePos().textureKey << std::endl;
         elapsed += GetFrameTime();
 
         if (elapsed >= 5) {
@@ -143,7 +142,7 @@ void Player::Mine() {
     if (dist / tile_size > mine_range) { return; };
 
     if (tile.isSolid) {
-        world->SetTile(tile_x, tile_y, T_AIR);
+        world->SetTile(world_pos.x, world_pos.y, T_AIR);
     };
 }
 

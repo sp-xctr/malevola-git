@@ -22,7 +22,7 @@ public:
 	int GetTile(int x, int y);
 	void SetTile(int x, int y, int tile);
 
-	TILEDEF_POS GetTileAtMousePos();
+	TileDef GetTileAtMousePos();
 	void GenerateWorld();
 
 private:

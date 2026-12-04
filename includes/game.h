@@ -41,9 +41,15 @@ public:
     World world{world_width, world_height};
 
     void Init();
+    
+    // game states
     void StartedDraw();
     void GeneralUpdate();
     void StartedUpdate();
+
+    void TitleUpdate();
+    void TitleDraw();
+
     void RegAllTiles();
     void RegAllItems();
     void VisibleRangeCalc(VisibleRange *vr);

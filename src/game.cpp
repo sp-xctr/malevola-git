@@ -1,7 +1,7 @@
 ﻿#include "game.h"
 #include "item_registry.h"
+#include "tile_registry.h"
 #include "raylib.h"
-#include "constants.h"
 #include <algorithm>
 
 Game::Game() {}
@@ -53,10 +53,12 @@ void Game::StartedUpdate() {
 }
 
 void Game::RegAllTiles() {
-    tile_reg.Register(T_NONE, {"none", false, 0});
-    tile_reg.Register(T_AIR, {"tile-air", false, 0});
-    tile_reg.Register(T_DIRT, {"tile-dirt", true, I_DIRT});
-    tile_reg.Register(T_STONE, {"tile-stone", true, I_STONE});
+    tile_reg.Register(T_NONE, {"none", blocktype::UNSOLID, 0});
+    tile_reg.Register(T_AIR, {"tile-air", blocktype::UNSOLID, 0});
+    tile_reg.Register(T_DIRT, {"tile-dirt", blocktype::SOLID, I_DIRT});
+    tile_reg.Register(T_STONE, {"tile-stone", blocktype::SOLID, I_STONE});
+    tile_reg.Register(T_COPPER, {"tile-copper", blocktype::SOLID, 0});
+    tile_reg.Register(T_BLACKSTONE, {"tile-blackstone", blocktype::SOLID, 0});
 }
 
 void Game::RegAllItems() {
@@ -85,6 +87,10 @@ void Game::StartedDraw() {
     if (player.inventoryState) {
         player.DrawInventory();
     }
+}
+
+void Game::TitleDraw() {
+    DrawRectangle(500, 500, 100, 100, Color{77, 0, 67, 186});
 }
 
 void Game::VisibleRangeCalc(VisibleRange *vr) {
