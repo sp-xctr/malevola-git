@@ -1,8 +1,6 @@
 ﻿#include "game.h"
-#include "item_registry.h"
-#include "raylib.h"
-#include "constants.h"
-#include <algorithm>
+
+
 
 Game::Game() {}
 
@@ -33,7 +31,10 @@ void Game::Init() {
     player.item_reg = &item_reg;
     player.tman = &tm;
     player.cam = &camera;
+    player.spawn_entity = [this](const Entity& e) { addToEntityGroup(e); };
+
     world.tile_reg = &tile_reg;
+    world.cam = &camera;
 }
 
 void Game::GeneralUpdate() {
@@ -51,11 +52,30 @@ void Game::StartedUpdate() {
     Game::VisibleRangeCalc(&vr);
 }
 
+void Game::UpdateAndDrawEntities() {
+    for (auto &e : entity_group) {
+        e.Update();
+        e.Draw();
+        
+        if (Vector2Distance(e.pos, player.pos) <= 16.0f) {
+            
+        }
+    }
+
+
+}
+
+void Game::spawnEntity(const Entity& e) {
+    entity_group.push_back(e);
+}
+
 void Game::RegAllTiles() {
-    tile_reg.Register(T_NONE, {"none", false, 0});
-    tile_reg.Register(T_AIR, {"tile-air", false, 0});
-    tile_reg.Register(T_DIRT, {"tile-dirt", true, I_DIRT});
-    tile_reg.Register(T_STONE, {"tile-stone", true, I_STONE});
+    tile_reg.Register(T_NONE, {"none", blocktype::UNSOLID, 0});
+    tile_reg.Register(T_AIR, {"tile-air", blocktype::UNSOLID, 0});
+    tile_reg.Register(T_DIRT, {"tile-dirt", blocktype::SOLID, I_DIRT});
+    tile_reg.Register(T_STONE, {"tile-stone", blocktype::SOLID, I_STONE});
+    tile_reg.Register(T_COPPER, {"tile-copper", blocktype::SOLID, 0});
+    tile_reg.Register(T_BLACKSTONE, { "tile-blackstone", blocktype::SOLID, 0 });
 }
 
 void Game::RegAllItems() {
@@ -78,6 +98,8 @@ void Game::StartedDraw() {
     }
 
     player.Draw();
+
+    UpdateAndDrawEntities();
 
     EndMode2D();
 

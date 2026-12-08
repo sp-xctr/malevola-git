@@ -1,5 +1,4 @@
 #include "world.h"
-#include "constants.h"
 #include <cassert>
 
 int World::GetTile(int x, int y) {
@@ -15,16 +14,47 @@ void World::SetTile(int x, int y, int tile) {
 void World::GenerateWorld() {
     for (int x{}; x < width; x++) {
         for (int y{}; y < height; y++) {
-            if (y > 360) {
+            if (y >= 360 && y <= 460) {
                 World::SetTile(x, y, T_DIRT);
-            } else {
+            }
+            else if (y > 460) {
+                World::SetTile(x, y, T_STONE);
+            }
+            else {
                 World::SetTile(x, y, T_AIR);
             } // work on world gen and add blocks + items
         }
     }
 }
 
+TILEDEF_POS World::GetTileAtMousePos() {
+    Vector2 mouse_pos = GetMousePosition();
+    Vector2 world_pos = GetScreenToWorld2D(mouse_pos, *cam);
+
+    int tile_x = (int) (world_pos.x / tile_size);
+    int tile_y = (int) (world_pos.y / tile_size);
+
+    return TILEDEF_POS{ tile_reg->Get(GetTile(tile_x, tile_y)), Vector2 { (float) tile_x, (float) tile_y} };
+}
+
 /*
+
+void Player::Mine() {
+    Vector2 mouse_pos = GetMousePosition();
+    Vector2 world_pos = GetScreenToWorld2D(mouse_pos, *cam);
+
+    float dist = Vector2Distance(pos, world_pos);
+    if (dist / tile_size > mine_range) { return; }
+
+    int tile_x = (int) (world_pos.x / tile_size);
+    int tile_y = (int) (world_pos.y / tile_size);
+
+    if (tile_reg->Get((world->GetTile(tile_x, tile_y))).isSolid) {
+        world->SetTile(tile_x, tile_y, T_AIR);
+    };
+}
+
+
 1. Tile & world foundation
 
 Tile grid data structure, tile IDs, tile size

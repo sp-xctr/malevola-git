@@ -5,9 +5,10 @@
 #include "tile_registry.h"
 #include "item_registry.h"
 #include "texture_manager.h"
-#include "constants.h"
+#include "entity.h"
 #include <string_view>
 #include <vector>
+#include <functional>
 
 struct ItemData {
 	int itemId;
@@ -30,7 +31,9 @@ public:
 	const float jump_strength = -1500.0f;
 	bool is_grounded = false;
 
+	// minor
 	float mine_range = 7.0f;
+	float duration = 2000.0f;
 
 	int left_tile;
 	int right_tile;
@@ -45,7 +48,14 @@ public:
 
 	float tile_size = 16.0f;
 
+	// timer
+	float elapsed = 0.0f;
+
+	TILEDEF_POS tdfp;
+
 	Sprite sprite;
+
+	std::function<void(const Entity&)> spawn_entity;
 
 private:
 	std::vector<ItemData> inventory{40};
@@ -57,13 +67,13 @@ public:
 	ItemData buffer{0, 0, 0, false};
 
 	void Draw();
-	void Input();
+	void Input(float dt);
 	void DrawInventory();
 	int GetClickedSlot();
 	void ClearHeldItem();
 	void CalcInvUIPoints();
 	void SetInventorySlot(int index, ItemData data);
-	void Mine();
+	void Mine(TileDef &td);
 	ItemData &GetInventorySlot(int index);
 	void Move(float dt);
 	bool Collision(std::string_view types);

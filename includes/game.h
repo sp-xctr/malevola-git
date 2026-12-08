@@ -3,7 +3,11 @@
 #include "texture_manager.h"
 #include "tile_registry.h"
 #include "item_registry.h"
-#include <raylib.h>
+#include "entity.h"
+#include "raylib.h"
+#include "raymath.h"
+#include <algorithm>
+#include <vector>
 
 enum GAME_STATES { TITLE, STARTED, END };
 
@@ -15,10 +19,12 @@ struct VisibleRange {
 };
 
 class Game {
+    std::vector<Entity> entity_group;
+
 public:
     Game();
 
-    float dt{};
+    float dt = 0.0f;
 
     int game_state = STARTED;
     const int tile_size = 16;
@@ -41,9 +47,14 @@ public:
     World world{world_width, world_height};
 
     void Init();
+
     void StartedDraw();
     void GeneralUpdate();
     void StartedUpdate();
+    void UpdateAndDrawEntities();
+
+    void spawnEntity(const Entity& e);
+
     void RegAllTiles();
     void RegAllItems();
     void VisibleRangeCalc(VisibleRange *vr);

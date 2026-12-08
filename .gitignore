@@ -37,4 +37,7 @@ build/
 *.pdb
 .idea/
 .cache/
+.vs/
+out/
 compile_commands.json
+test.png

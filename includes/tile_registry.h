@@ -1,6 +1,20 @@
 #pragma once
 #include <vector>
 
+namespace blocktype {
+    inline constexpr bool SOLID = true;
+    inline constexpr bool UNSOLID = false;
+};
+
+enum TILE {
+    T_NONE,
+    T_AIR,
+    T_DIRT,
+    T_STONE,
+    T_COPPER,
+    T_BLACKSTONE,
+};
+
 struct TileDef {
     const char* textureKey;
     bool isSolid;

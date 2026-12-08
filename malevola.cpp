@@ -1,6 +1,8 @@
 #include "game.h"
 
 int main() {
+	//OpenURL("");
+
     Game game;
 
 	game.Init();
