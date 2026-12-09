@@ -1,7 +1,5 @@
 ﻿#include "game.h"
 
-
-
 Game::Game() {}
 
 void Game::Init() {
@@ -31,7 +29,7 @@ void Game::Init() {
     player.item_reg = &item_reg;
     player.tman = &tm;
     player.cam = &camera;
-    player.spawn_entity = [this](const Entity& e) { addToEntityGroup(e); };
+    player.spawn_entity = [this](const Entity& e) { spawnEntity(e); };
 
     world.tile_reg = &tile_reg;
     world.cam = &camera;
@@ -57,12 +55,12 @@ void Game::UpdateAndDrawEntities() {
         e.Update();
         e.Draw();
         
-        if (Vector2Distance(e.pos, player.pos) <= 16.0f) {
-            
+        if (Vector2Distance(e.pos, player.pos) <= 48.0f) {
+            player.addItem(e.itemId, e.itemCount);
+            e.dead = true;
         }
     }
-
-
+    std::erase_if(entity_group, [](const Entity& e){ return e.dead; });
 }
 
 void Game::spawnEntity(const Entity& e) {

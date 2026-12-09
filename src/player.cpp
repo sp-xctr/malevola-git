@@ -1,10 +1,11 @@
 #include "player.h"
 #include "raymath.h"
 #include <cassert>
+#include <iostream>
 
 Player::Player() {
     pos.x = 100 * tile_size;
-    pos.y = 460 * tile_size;
+    pos.y = 360 * tile_size;
 }
 
 Player::~Player() = default;
@@ -44,10 +45,14 @@ void Player::Input(float dt) {
             SetInventorySlot(clickedSlot, { heldItem.itemId, heldItem.count, heldItem.durability, false });
             heldItem = buffer;
             heldItem.isHeld = true;
+            inventory_count -= 1; // works rn but probably will introduce a ton of bugs
         }
         else if (heldItem.itemId == clicked_inventory_slot->itemId) {
             clicked_inventory_slot->count += heldItem.count;
             ClearHeldItem();
+            inventory_count -= 1;
+        } else {
+            std::cout << "zabij se negre" << std::endl;
         }
     }
 
@@ -141,7 +146,20 @@ void Player::Mine(TileDef& td) {
 
     world->SetTile(tdfp.second.x, tdfp.second.y, T_AIR);
 
+    spawn_entity(Entity{tman->GetTexture(tdfp.first.textureKey), world_pos, tdfp.first.dropItemId, 1});
+    // change the drop count to a attr in ItemData (obv implement first)
+
     // call drop? ???? ? Entity class will hold everything even enemies
+}
+
+void Player::addItem(int itemId, int count) {
+    if (inventory_count <= 40) {
+        SetInventorySlot(inventory_count, ItemData{I_DIRT, 1});
+
+        inventory_count += 1;
+    }
+
+    // check items for stacking
 }
 
 // inventory shit
@@ -182,13 +200,8 @@ void Player::CalcInvUIPoints() {
         }
     }
 
-    for (int i{}; i < 40; i++) {
-        if (i % 2 == 0) {
-            SetInventorySlot(i, { I_DIRT, 2, 12, false });
-        }
-        else {
-            SetInventorySlot(i, { I_STONE, 2, 12, false });
-        }
+    for (int i{}; i < 10; i++) {
+        addItem(I_DIRT, 1);
     }
 }
 

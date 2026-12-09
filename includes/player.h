@@ -65,16 +65,19 @@ public:
 	std::vector<Rectangle> slot_rectangles;
 	ItemData heldItem{0, 0, 0, false};
 	ItemData buffer{0, 0, 0, false};
+	int inventory_count = 0;
 
 	void Draw();
 	void Input(float dt);
 	void DrawInventory();
 	int GetClickedSlot();
 	void ClearHeldItem();
-	void CalcInvUIPoints();
+	void addItem(int itemId, int count);
 	void SetInventorySlot(int index, ItemData data);
-	void Mine(TileDef &td);
 	ItemData &GetInventorySlot(int index);
+
+	void CalcInvUIPoints();
+	void Mine(TileDef &td);
 	void Move(float dt);
 	bool Collision(std::string_view types);
 	void Update(float dt);
