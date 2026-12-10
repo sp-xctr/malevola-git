@@ -68,17 +68,17 @@ void Game::spawnEntity(const Entity& e) {
 }
 
 void Game::RegAllTiles() {
-    tile_reg.Register(T_NONE, {"none", blocktype::UNSOLID, 0});
-    tile_reg.Register(T_AIR, {"tile-air", blocktype::UNSOLID, 0});
+    //tile_reg.Register(T_NONE, { "none", blocktype::UNSOLID, 0});
+    tile_reg.Register(T_AIR, { "tile-air", blocktype::UNSOLID, 0});
     tile_reg.Register(T_DIRT, {"tile-dirt", blocktype::SOLID, I_DIRT});
-    tile_reg.Register(T_STONE, {"tile-stone", blocktype::SOLID, I_STONE});
+    tile_reg.Register(T_STONE, { "tile-stone", blocktype::SOLID, I_STONE});
     tile_reg.Register(T_COPPER, {"tile-copper", blocktype::SOLID, 0});
-    tile_reg.Register(T_BLACKSTONE, { "tile-blackstone", blocktype::SOLID, 0 });
+    tile_reg.Register(T_BLACKSTONE, { "tile-blackstone", blocktype::SOLID, 0});
 }
 
 void Game::RegAllItems() {
     item_reg.Register(I_NONE, {"nonius nonais vais lais", "verygoodkey", Category::WEAPON, 9999, 0, 4444});
-    item_reg.Register(I_DIRT, {"dirt", "icon-dirt", Category::BLOCK});
+    item_reg.Register(I_DIRT, {"dirt", "icon-dirt", Category::BLOCK, 5});
     item_reg.Register(I_STONE, {"stone", "icon-stone", Category::BLOCK});
 }
 

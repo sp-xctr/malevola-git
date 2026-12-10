@@ -3,6 +3,8 @@
 #include <cassert>
 #include <iostream>
 
+enum class Axis {Horizontal, Vertical};
+
 Player::Player() {
     pos.x = 100 * tile_size;
     pos.y = 360 * tile_size;
@@ -40,7 +42,11 @@ void Player::Input(float dt) {
         int clickedSlot = GetClickedSlot();
         ItemData* clicked_inventory_slot = &GetInventorySlot(clickedSlot);
 
-        if (heldItem.itemId != clicked_inventory_slot->itemId) {
+        if (clickedSlot == -1) {
+            Vector2 pos = world->GetTileAtMousePos().second;
+            world->SetTile(pos.x, pos.y, heldItem.itemId);
+        }
+        else if (heldItem.itemId != clicked_inventory_slot->itemId) {
             buffer = GetInventorySlot(clickedSlot);
             SetInventorySlot(clickedSlot, { heldItem.itemId, heldItem.count, heldItem.durability, false });
             heldItem = buffer;
@@ -51,8 +57,6 @@ void Player::Input(float dt) {
             clicked_inventory_slot->count += heldItem.count;
             ClearHeldItem();
             inventory_count -= 1;
-        } else {
-            std::cout << "zabij se negre" << std::endl;
         }
     }
 
@@ -71,12 +75,12 @@ void Player::Input(float dt) {
     }
 }
 
-bool Player::Collision(std::string_view type) {
+bool Player::Collision(auto type) {
     Rectangle* h = &sprite.hitbox;
 
     int x, y, tileId;
 
-    if (type == "vertical") {
+    if (type == Axis::Vertical) {
         if (velocity_y >= 0) {
             // bottom side
             int b1 = (int)((h->y + h->height));
@@ -95,7 +99,7 @@ bool Player::Collision(std::string_view type) {
         if (velocity_y < 0) {
             // top side
             int t1 = (int)(h->y);
-            x = ((h->x + h->width / 2) / tile_size);
+            x = floorf((h->x + h->width / 2) / tile_size);
             y = (t1 / tile_size);
             tileId = world->GetTile(x, y);
 
@@ -107,11 +111,11 @@ bool Player::Collision(std::string_view type) {
             }
         }
     }
-    if (type == "horizontal") {
+    if (type == Axis::Horizontal) {
         if (direction.x > 0) {
             // right side
             int r1 = (int)(h->x + h->width);
-            x = (r1 / tile_size);
+            x = floorf(r1 / tile_size);
             y = (h->y + (h->height / 2)) / tile_size;
             tileId = world->GetTile(x, y);
 
@@ -146,12 +150,10 @@ void Player::Mine(TileDef& td) {
 
     world->SetTile(tdfp.second.x, tdfp.second.y, T_AIR);
 
-    spawn_entity(Entity{tman->GetTexture(tdfp.first.textureKey), world_pos, tdfp.first.dropItemId, 1});
-    // change the drop count to a attr in ItemData (obv implement first)
-
-    // call drop? ???? ? Entity class will hold everything even enemies
+    spawn_entity(Entity{tman->GetTexture(tdfp.first.textureKey), world_pos, tdfp.first.dropItemId, item_reg->Get(tdfp.first.dropItemId).drop_count});
 }
 
+// inventory shit
 void Player::addItem(int itemId, int count) {
     if (inventory_count <= 40) {
         SetInventorySlot(inventory_count, ItemData{I_DIRT, 1});
@@ -162,9 +164,8 @@ void Player::addItem(int itemId, int count) {
     // check items for stacking
 }
 
-// inventory shit
 int Player::GetClickedSlot() {
-    int index = 0;
+    int index = -1;
     Vector2 mouse_pos = GetMousePosition();
 
     for (int i{}; i < slot_rectangles.size(); i++) {
@@ -182,6 +183,9 @@ void Player::SetInventorySlot(int index, ItemData data) {
 }
 
 ItemData& Player::GetInventorySlot(int index) {
+    if (index < 0) {
+        return inventory[0];
+    }
     return inventory[index];
 }
 
@@ -233,13 +237,13 @@ void Player::Move(float dt) {
 
     pos.x += direction.x * speed * dt;
     sprite.Update(pos);
-    Collision("horizontal");
+    Collision(Axis::Horizontal);
 
     velocity_y += gravity * dt;
     pos.y += velocity_y * dt;
     sprite.Update(pos);
 
-    is_grounded = Collision("vertical");
+    is_grounded = Collision(Axis::Vertical);
 
     if (is_grounded) {
         velocity_y = 0.0f;

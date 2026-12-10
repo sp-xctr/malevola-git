@@ -20,8 +20,9 @@ struct ItemDef {
     const char* iconKey;
     Category category;
 
+    int drop_count = 1;
     int durability = 0;
-    int maxStack = 9999;
+    int max_stack = 9999;
     int damage = 0;
 };
 

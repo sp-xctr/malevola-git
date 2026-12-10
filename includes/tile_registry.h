@@ -7,7 +7,7 @@ namespace blocktype {
 };
 
 enum TILE {
-    T_NONE,
+    //T_NONE,
     T_AIR,
     T_DIRT,
     T_STONE,

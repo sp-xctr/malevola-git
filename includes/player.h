@@ -79,6 +79,6 @@ public:
 	void CalcInvUIPoints();
 	void Mine(TileDef &td);
 	void Move(float dt);
-	bool Collision(std::string_view types);
+	bool Collision(auto types);
 	void Update(float dt);
 };
