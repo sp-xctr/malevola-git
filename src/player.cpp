@@ -45,6 +45,8 @@ void Player::Input(float dt) {
         if (clickedSlot == -1) {
             Vector2 pos = world->GetTileAtMousePos().second;
             world->SetTile(pos.x, pos.y, heldItem.itemId);
+            if (heldItem.count > 1) { heldItem.count -= 1; }
+            else { ClearHeldItem(); };
         }
         else if (heldItem.itemId != clicked_inventory_slot->itemId) {
             buffer = GetInventorySlot(clickedSlot);
@@ -115,8 +117,8 @@ bool Player::Collision(auto type) {
         if (direction.x > 0) {
             // right side
             int r1 = (int)(h->x + h->width);
-            x = floorf(r1 / tile_size);
-            y = (h->y + (h->height / 2)) / tile_size;
+            x = (int)floorf(r1 / tile_size);
+            y = (int)floorf(h->y + (h->height / 2)) / tile_size;
             tileId = world->GetTile(x, y);
 
             if (tile_reg->Get(tileId).isSolid) {
@@ -127,15 +129,11 @@ bool Player::Collision(auto type) {
         }
         if (direction.x < 0) {
             // left side
-            int l1 = (int)(h->x);
-            x = (l1 / tile_size);
-            y = (h->y + (h->height / 2)) / tile_size;
-            tileId = world->GetTile(x, y);
+            x = (int)floorf(h->x / (float)tile_size);
+            y = (int)floorf((h->y + h->height / 2) / (float)tile_size);
 
-            if (tile_reg->Get(tileId).isSolid) {
-                if (l1 < x * tile_size) {
-                    pos.x = ((x + 1) * tile_size) - (h->width * sprite.h_posx_offset);
-                }
+            if (tile_reg->Get(world->GetTile(x, y)).isSolid) {
+                pos.x = ((x + 1) * tile_size) - (h->width * sprite.h_posx_offset); // still not fixed
             }
         }
     }

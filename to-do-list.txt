@@ -1,6 +1,6 @@
 TODO:
  - fix collision
- - fix placing block from inventory
+ - fix placing block from inventory [DONE]
  - make subclasses for different entities
  - inventory auto stack
  - maybe rewrite tiledef and itemdef system to use classes with inheritance???? (pain)
