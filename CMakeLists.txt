@@ -35,6 +35,8 @@ endif()
 # Add source to this project's executable.
 add_executable (malevola "src/game.cpp" "includes/game.h" "malevola.cpp" "includes/player.h" "src/player.cpp" "includes/sprite.h" "src/sprite.cpp" "includes/texture_manager.h" "src/texture_manager.cpp" "includes/world.h" "src/world.cpp"
         "includes/tile_registry.h" "src/tile_registry.cpp" "includes/item_registry.h" "src/item_registry.cpp" "includes/entity.h" "src/entity.cpp"
+        includes/button.h
+        src/button.cpp
 )
 
 target_include_directories(malevola PRIVATE "includes")

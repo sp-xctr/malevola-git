@@ -152,14 +152,17 @@ void Player::Mine(TileDef& td) {
 }
 
 // inventory shit
-void Player::addItem(int itemId, int count) {
-    if (inventory_count <= 40) {
-        SetInventorySlot(inventory_count, ItemData{I_DIRT, 1});
 
-        inventory_count += 1;
+void Player::AddItem(int itemId, int count) {
+    for (auto &i : inventory) {
+        if (itemId == i.itemId) {
+            i.count += count;
+        }
+        else if (inventory_count <= 40 && itemId != i.itemId) {
+            SetInventorySlot(inventory_count, ItemData{I_DIRT, 1});
+            inventory_count += 1;
+        }
     }
-
-    // check items for stacking
 }
 
 int Player::GetClickedSlot() {
@@ -203,7 +206,7 @@ void Player::CalcInvUIPoints() {
     }
 
     for (int i{}; i < 10; i++) {
-        addItem(I_DIRT, 1);
+        AddItem(I_DIRT, 1);
     }
 }
 

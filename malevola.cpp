@@ -1,9 +1,17 @@
 #include "game.h"
-#include <vector>
-#include <iostream>
+#include <functional>
+
+struct A {
+	int x;
+	int y;
+};
 
 int main() {
-	//OpenURL("");
+
+	std::vector<A> v = {};
+	for (auto &i : v) {
+
+	}
 
     Game game;
 

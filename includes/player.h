@@ -72,7 +72,7 @@ public:
 	void DrawInventory();
 	int GetClickedSlot();
 	void ClearHeldItem();
-	void addItem(int itemId, int count);
+	void AddItem(int itemId, int count);
 	void SetInventorySlot(int index, ItemData data);
 	ItemData &GetInventorySlot(int index);
 

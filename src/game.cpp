@@ -56,7 +56,7 @@ void Game::UpdateAndDrawEntities() {
         e.Draw();
         
         if (Vector2Distance(e.pos, player.pos) <= 48.0f) {
-            player.addItem(e.itemId, e.itemCount);
+            player.AddItem(e.itemId, e.itemCount);
             e.dead = true;
         }
     }
